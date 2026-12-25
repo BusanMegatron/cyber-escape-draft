@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/city/sky.png" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/city/layer0.png" id="layer0"]
+[ext_resource type="Texture2D" path="res://assets/city/layer1.png" id="layer1"]
+[ext_resource type="Texture2D" path="res://assets/city/layer2.png" id="layer2"]
+
+[node name="City" type="Node2D"]
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="Sky" type="Sprite2D" parent="Background"]
+texture = ExtResource("sky")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(1088, 0)
+autoscroll = Vector2(-5, 0)
+
+[node name="Skyline" type="Sprite2D" parent="Far"]
+texture = ExtResource("layer0")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.42, 0.42)
+repeat_size = Vector2(1088, 0)
+autoscroll = Vector2(-13, 0)
+
+[node name="Skyline" type="Sprite2D" parent="Mid"]
+texture = ExtResource("layer1")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="."]
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(1088, 0)
+autoscroll = Vector2(-27, 0)
+
+[node name="Skyline" type="Sprite2D" parent="Near"]
+texture = ExtResource("layer2")
+centered = false

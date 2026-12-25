@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/door.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/lab/door0.png" id="2"]
+
+[ext_resource type="Texture2D" path="res://assets/lab/door1.png" id="3"]
+
+[sub_resource type="Animation" id="Slide"]
+resource_name = "open"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 0.01)]
+}
+
+[sub_resource type="AnimationLibrary" id="DoorLibrary"]
+_data = {&"open": SubResource("Slide")}
+
+[sub_resource type="RectangleShape2D" id="Hitbox"]
+size = Vector2(80, 40)
+
+[sub_resource type="RectangleShape2D" id="Exit"]
+size = Vector2(66, 30)
+
+[node name="Door" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 2
+script = ExtResource("1")
+
+[node name="OpenExit" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("Hitbox")
+
+[node name="ExitArea" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea"]
+shape = SubResource("Exit")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("DoorLibrary")}

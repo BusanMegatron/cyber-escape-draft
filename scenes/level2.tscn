@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/city.tscn" id="City"]
+[ext_resource type="PackedScene" path="res://scenes/floor2.tscn" id="Floor"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/access_card.tscn" id="Card"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="Door"]
+[ext_resource type="PackedScene" path="res://scenes/drone.tscn" id="Drone"]
+[ext_resource type="PackedScene" path="res://scenes/terminal.tscn" id="Terminal"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="HUD"]
+[ext_resource type="PackedScene" path="res://ui/game_over.tscn" id="GameOver"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="Main"]
+[ext_resource type="Texture2D" path="res://assets/lab/mark2.png" id="Mark"]
+
+[node name="Level2" type="Node2D"]
+script = ExtResource("Main")
+level = 2
+room_width = 1440
+
+[node name="City" parent="." instance=ExtResource("City")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(544, 360)
+limit_left = 0
+limit_top = 0
+limit_right = 1568
+limit_bottom = 720
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(64, 112)
+
+[node name="Floor" parent="Room" instance=ExtResource("Floor")]
+position = Vector2(40, 40)
+
+[node name="Markings" type="Sprite2D" parent="Room"]
+texture = ExtResource("Mark")
+centered = false
+scale = Vector2(1.5, 1)
+
+[node name="Walls" type="Node2D" parent="Room"]
+
+[node name="Cards" type="Node2D" parent="Room"]
+
+[node name="West" parent="Room/Cards" instance=ExtResource("Card")]
+position = Vector2(190, 110)
+
+[node name="East" parent="Room/Cards" instance=ExtResource("Card")]
+position = Vector2(1320, 430)
+
+[node name="TerminalArea" parent="Room" instance=ExtResource("Terminal")]
+position = Vector2(1330, 118)
+
+[node name="EnemyHitbox1" parent="Room" instance=ExtResource("Drone")]
+position = Vector2(380, 425)
+patrol_offset = Vector2(270, 0)
+speed = 110.0
+
+[node name="EnemyHitbox2" parent="Room" instance=ExtResource("Drone")]
+position = Vector2(1184, 324)
+patrol_offset = Vector2(86, 0)
+speed = 85.0
+
+[node name="EnemyHitbox3" parent="Room" instance=ExtResource("Drone")]
+position = Vector2(866, 108)
+patrol_offset = Vector2(204, 0)
+speed = 100.0
+
+[node name="Door" parent="Room" instance=ExtResource("Door")]
+position = Vector2(720, 60)
+
+[node name="Player" parent="Room" instance=ExtResource("Player")]
+position = Vector2(100, 435)
+
+[node name="HUD" parent="." instance=ExtResource("HUD")]
+
+[node name="GameOver" parent="." instance=ExtResource("GameOver")]

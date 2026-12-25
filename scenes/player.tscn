@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cgyrr7jjno3f0"]
+
+[ext_resource type="Texture2D" path="res://assets/lab/runner.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://3uhympta5wk5" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_febv3"]
+size = Vector2(32, 32)
+
+[node name="Player" type="CharacterBody2D" unique_id=667909999]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=918093]
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=242224240]
+shape = SubResource("RectangleShape2D_febv3")
+
+[node name="Invulnerability" type="Timer" parent="."]
+wait_time = 1.4
+one_shot = true

@@ -1,0 +1,256 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="Script"]
+[ext_resource type="FontFile" path="res://assets/fonts/SpaceGrotesk_700Bold.ttf" id="Font"]
+[ext_resource type="Theme" path="res://ui/buttons.tres" id="Buttons"]
+[ext_resource type="PackedScene" path="res://scenes/city.tscn" id="City"]
+[ext_resource type="Texture2D" path="res://assets/city/roof.png" id="Roof"]
+[ext_resource type="Texture2D" path="res://assets/city/shade.png" id="Shade"]
+[ext_resource type="Texture2D" path="res://assets/lab/card.png" id="card"]
+[ext_resource type="Texture2D" path="res://assets/lab/drone.png" id="drone"]
+[ext_resource type="Texture2D" path="res://assets/lab/terminal0.png" id="terminal0"]
+[ext_resource type="Texture2D" path="res://assets/lab/door1.png" id="door1"]
+
+[node name="Instructions" type="Control"]
+offset_right = 1088.0
+offset_bottom = 720.0
+script = ExtResource("Script")
+
+[node name="City" parent="." instance=ExtResource("City")]
+
+[node name="Roof" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("Roof")
+centered = false
+
+[node name="Shade" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("Shade")
+centered = false
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 654
+offset_bottom = 720
+mouse_filter = 2
+color = Color(0.0314, 0.0588, 0.1451, 0.88)
+
+[node name="Signal" type="ColorRect" parent="."]
+offset_left = 76
+offset_top = 59
+offset_right = 101
+offset_bottom = 63
+mouse_filter = 2
+color = Color(0.3176, 0.9647, 0.898, 1)
+
+[node name="Dot" type="ColorRect" parent="."]
+offset_left = 105
+offset_top = 59
+offset_right = 109
+offset_bottom = 63
+mouse_filter = 2
+color = Color(1.0, 0.3294, 0.5294, 1)
+
+[node name="Header" type="Label" parent="."]
+offset_left = 123
+offset_top = 46
+offset_right = 563
+offset_bottom = 74
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.3176, 0.9647, 0.898, 1)
+text = "NEON   /   PRÍRUČKA"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="."]
+offset_left = 74
+offset_top = 83
+offset_right = 614
+offset_bottom = 155
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 54
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "Ako hrať"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Key0" type="Label" parent="."]
+offset_left = 77
+offset_top = 174
+offset_right = 195
+offset_bottom = 206
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.3176, 0.9647, 0.898, 1)
+text = "W A S D"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Tip0" type="Label" parent="."]
+offset_left = 206
+offset_top = 174
+offset_right = 611
+offset_bottom = 206
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "Pohyb postavy"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Key1" type="Label" parent="."]
+offset_left = 77
+offset_top = 209
+offset_right = 195
+offset_bottom = 241
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.3176, 0.9647, 0.898, 1)
+text = "E"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Tip1" type="Label" parent="."]
+offset_left = 206
+offset_top = 209
+offset_right = 611
+offset_bottom = 241
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "Aktivácia terminálu"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Key2" type="Label" parent="."]
+offset_left = 77
+offset_top = 244
+offset_right = 195
+offset_bottom = 276
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.3176, 0.9647, 0.898, 1)
+text = "R   /   Esc"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Tip2" type="Label" parent="."]
+offset_left = 206
+offset_top = 244
+offset_right = 611
+offset_bottom = 276
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "Reštart úrovne   /   Hlavné menu"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Line" type="ColorRect" parent="."]
+offset_left = 76
+offset_top = 299
+offset_right = 570
+offset_bottom = 300
+mouse_filter = 2
+color = Color(0.1882, 0.2706, 0.3882, 1)
+
+[node name="Icon0" type="Sprite2D" parent="."]
+position = Vector2(74, 309)
+texture = ExtResource("card")
+centered = false
+scale = Vector2(0.85, 0.85)
+
+[node name="Task0" type="Label" parent="."]
+offset_left = 151
+offset_top = 316
+offset_right = 626
+offset_bottom = 356
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "Pozbieraj všetky žlté karty v sektore."
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon1" type="Sprite2D" parent="."]
+position = Vector2(74, 363)
+texture = ExtResource("drone")
+centered = false
+scale = Vector2(0.85, 0.85)
+
+[node name="Task1" type="Label" parent="."]
+offset_left = 151
+offset_top = 370
+offset_right = 626
+offset_bottom = 410
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "Vyhni sa dronom. Máš tri životy."
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon2" type="Sprite2D" parent="."]
+position = Vector2(74, 417)
+texture = ExtResource("terminal0")
+centered = false
+scale = Vector2(0.85, 0.85)
+
+[node name="Task2" type="Label" parent="."]
+offset_left = 151
+offset_top = 424
+offset_right = 626
+offset_bottom = 464
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "V 2. sektore stlač E a počkaj pri termináli."
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Icon3" type="Sprite2D" parent="."]
+position = Vector2(74, 471)
+texture = ExtResource("door1")
+centered = false
+scale = Vector2(0.7, 0.7)
+
+[node name="Task3" type="Label" parent="."]
+offset_left = 151
+offset_top = 478
+offset_right = 626
+offset_bottom = 518
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.9373, 0.9686, 1.0, 1)
+text = "Vojdi do otvorenej zelenej brány."
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Buttons" type="Control" parent="."]
+offset_left = 76
+offset_top = 562
+offset_right = 390
+offset_bottom = 626
+
+[node name="Back" type="Button" parent="Buttons"]
+offset_left = 0
+offset_top = 0
+offset_right = 314
+offset_bottom = 52
+theme = ExtResource("Buttons")
+text = "Späť do menu"
+
+[node name="Keys" type="Label" parent="."]
+offset_left = 77
+offset_top = 649
+offset_right = 587
+offset_bottom = 681
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.6863, 0.7569, 0.8667, 1)
+text = "Esc    Späť"
+horizontal_alignment = 0
+vertical_alignment = 1
+[connection signal="pressed" from="Buttons/Back" to="." method="_menu"]

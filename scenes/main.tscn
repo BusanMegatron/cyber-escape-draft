@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://oe43o4iods86"]
+
+[ext_resource type="PackedScene" path="res://scenes/city.tscn" id="City"]
+[ext_resource type="PackedScene" path="res://scenes/floor1.tscn" id="Floor"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/access_card.tscn" id="Card"]
+[ext_resource type="PackedScene" path="res://scenes/door.tscn" id="Door"]
+[ext_resource type="PackedScene" path="res://scenes/drone.tscn" id="Drone"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="HUD"]
+[ext_resource type="PackedScene" path="res://ui/game_over.tscn" id="GameOver"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="Main"]
+[ext_resource type="Texture2D" path="res://assets/lab/mark1.png" id="Mark"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("Main")
+level = 1
+room_width = 960
+
+[node name="City" parent="." instance=ExtResource("City")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(544, 360)
+limit_left = 0
+limit_top = 0
+limit_right = 1088
+limit_bottom = 720
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(64, 112)
+
+[node name="Floor" parent="Room" instance=ExtResource("Floor")]
+position = Vector2(40, 40)
+
+[node name="Markings" type="Sprite2D" parent="Room"]
+texture = ExtResource("Mark")
+centered = false
+scale = Vector2(1, 1)
+
+[node name="Walls" type="Node2D" parent="Room"]
+
+[node name="Cards" type="Node2D" parent="Room"]
+
+[node name="AccessCard" parent="Room/Cards" instance=ExtResource("Card")]
+position = Vector2(800, 390)
+
+[node name="EnemyHitbox" parent="Room" instance=ExtResource("Drone")]
+position = Vector2(190, 270)
+patrol_offset = Vector2(420, 0)
+speed = 95.0
+
+[node name="Door" parent="Room" instance=ExtResource("Door")]
+position = Vector2(480, 60)
+
+[node name="Player" parent="Room" instance=ExtResource("Player")]
+position = Vector2(300, 200)
+
+[node name="HUD" parent="." instance=ExtResource("HUD")]
+
+[node name="GameOver" parent="." instance=ExtResource("GameOver")]
